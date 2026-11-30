@@ -3,7 +3,7 @@
 import pandas as pd
 import streamlit as st
 
-from src.energyatlas import charts, data, guncelleme, ptf_analiz as pa, ui, ytbs_cek
+from src.energyatlas import charts, data, excel_export, guncelleme, ptf_analiz as pa, ui, ytbs_cek
 
 kurulu = data.kurulu_guc()
 uretim = data.uretim()
@@ -21,11 +21,25 @@ if "guncelleme_mesaji" in st.session_state:
     tur, metin = st.session_state.pop("guncelleme_mesaji")
     (st.success if tur == "ok" else st.error)(metin)
 
-ust1, ust2 = st.columns([3, 1.2])
+ust1, ust2 = st.columns([2.4, 2])
 with ust1:
     st.caption(f"Son güncelleme: {guncelleme.son_guncelleme_metni()}")
+@st.cache_data(show_spinner=False)
+def _excel_bytes() -> bytes:
+    return excel_export.olustur()
+
+
 with ust2:
-    if st.button("Verileri güncelle", use_container_width=True, help="Güncel YTBS kurulu güç verisini çeker ve sayfayı yeniler."):
+    b_guncelle, b_excel = st.columns(2)
+    with b_excel:
+        st.download_button(
+            "Excel indir", data=_excel_bytes(), file_name="enerji_atlasi_veriler.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            use_container_width=True, help="Portaldaki tüm veri setlerini ve türetilmiş analizleri sayfa sayfa Excel olarak indirir.",
+        )
+    with b_guncelle:
+        guncelle_basildi = st.button("Verileri güncelle", use_container_width=True, help="Güncel YTBS kurulu güç verisini çeker ve sayfayı yeniler.")
+    if guncelle_basildi:
         try:
             sonuc = ytbs_cek.guncelle_ytbs()
             guncelleme.guncelle()
