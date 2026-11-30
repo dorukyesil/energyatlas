@@ -26,11 +26,6 @@ st.markdown(
 )
 
 ui.bolum("03", "Kullanım notları")
-st.info(
-    "Bazı değerler resmi raporların grafiklerinden okunarak girilmiştir. Yayın öncesi ve karar "
-    "vermeden önce ilgili resmi kaynaktan doğrulanmalıdır. Ayrıntılı kaynak notları proje deposundaki "
-    "`data/KAYNAKLAR.md` dosyasında yer alır."
-)
 st.markdown(
     """
 - **9A** ocak-eylül, **H1** ilk yarı dönemini ifade eder. Bu değerler yıllık değerlerle doğrudan karşılaştırılmamalıdır.
