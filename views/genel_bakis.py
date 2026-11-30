@@ -121,7 +121,7 @@ kartlar = [
      ["Gelişim süreci ve temel amaç (yakında)", "Mevzuat tarihçesi (yakında)", "Yönetmelik değişiklikleri (yakında)", "Hesaplamalar (yakında)"],
      "views/lisanssiz.py", "Lisanssız üretime git"),
     ("💲", "Yenilenebilir santraller için fiyatlandırma", "Lisanslı ve lisanssız mekanizmalar, EPDK tarifeleri, PTF ve YEKDEM.",
-     ["EPDK elektrik tarifeleri", "PTF verileri analizleri", "YEKDEM ve EPİAŞ duyuruları"],
+     ["EPDK elektrik tarifeleri", "PTF verileri analizleri", "YEKDEM ve EPİAŞ duyuruları", "YEK listesi 2026: YEKDEM çıkış takvimi"],
      "views/fiyatlandirma.py", "Fiyatlandırmaya git"),
     ("🌍", "Dünya istatistikleri", "Dünya ile Türkiye verilerinin karşılaştırmaları ve küresel konum.",
      ["Dünya enerji görünümü (IEA WEO 2026)", "Bölgesel ve ülke karşılaştırmaları", "Küresel enerji yatırımları"],

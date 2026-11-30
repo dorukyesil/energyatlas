@@ -42,6 +42,7 @@ Bazı dönemler 9A (ocak-eylül) ve H1 (ilk yarı) olarak ayrı gösterilir; yı
 |---|---|---|
 | `yekdem_fiyat.csv` | Güneş ve elektrik depolama YEKDEM taban, 2025 ortalama, tavan ve PTF (USD/MWh) | Görselden okundu. |
 | `yekdem_formul.csv` | YEKDEM formül ağırlıkları (ÜFE, TÜFE, Dolar/TL, Euro/TL) | 10 yıl (2021-2030), her ay güncellenir. |
+| `yek_listesi_2026.csv` | EPDK 2026 Nihai YEK Listesi, tesis bazında (667 ana + 4 yalnız yerli katkı 6/B) | `scripts/yek_aktar.py` ile Excel'den üretilir. Çıkış yılı = son yararlanma yılı + 1. |
 | `yekdem_yerli_katki.csv` | Yerli katkı: güneş 15,39 USD/MWh (5 yıl), elektrik depolama 20,54 USD/MWh (10 yıl) | Azami tutarlar, %100 yerli aksam varsayımıyla. |
 | `yekdem_duyuru.csv` | EPİAŞ duyurusu: 12 kaynak için Ağustos, Eylül, Ekim 2026 fiyat ve yerli akşam desteği | Birim TL kr/kWh. Kaynak: EPİAŞ, 01.07.2021-31.12.2030 YEK belgeli tesis fiyatları. |
 | `dunya_kurulu_guc.csv` | Dünya toplam kurulu güç ve güneş (GW), 2010-2050 | Değerler IEA World Energy Outlook 2025 görselinden. 2010 güneş değeri (40 GW) görselde etiketli. Diğer yenilenebilir değerler yalnızca etiketli olduğu için eklenmedi. |

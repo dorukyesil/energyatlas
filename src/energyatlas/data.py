@@ -351,6 +351,13 @@ def ptf_profil() -> pd.DataFrame:
     return load_dataset("ptf_profil")
 
 
+def yek_listesi() -> pd.DataFrame:
+    """EPDK 2026 Nihai YEK Listesi (tesis bazında). 'tablo' sütunu: 'ana' ya da 'yerli_katki_6b'."""
+    d = load_dataset("yek_listesi_2026")
+    d["giris_tarihi"] = pd.to_datetime(d["giris_tarihi"], errors="coerce")
+    return d
+
+
 def yekdem_fiyat() -> pd.DataFrame:
     return load_dataset("yekdem_fiyat")
 

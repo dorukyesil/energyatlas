@@ -11,7 +11,7 @@ gösteren Streamlit tabanlı web portalı.
 | Türkiye Elektrik Piyasası | Kurulu güç, üretim, tüketim (etkileyen faktörler yakında), elektrik iletim ağı (yakında), elektrik depolama piyasası (şebeke, kullanım türleri (yakında), ön lisanslar, işletmedeki depolama) |
 | Türkiye Elektrik Piyasası Hedefleri ve Güncel Gelişmeler | Geçmiş ve yeni hedefler, devam eden yatırımlar; iletim ağı hedefleri ve güncel gelişmeler (yakında) |
 | Türkiye Lisanssız Elektrik Üretimi Piyasası | Gelişim, mevzuat, yönetmelik değişiklikleri ve hesaplamalar (yakında) |
-| Yenilenebilir Enerji Santralleri için Fiyatlandırma Mekanizmaları | EPDK tarifeleri, PTF, YEKDEM; lisanslı ve lisanssız mekanizmalar, karşılaştırma (yakında) |
+| Yenilenebilir Enerji Santralleri için Fiyatlandırma Mekanizmaları | EPDK tarifeleri, PTF, YEKDEM, YEK listesi 2026 (çıkış takvimi, fiyatlar); lisanslı ve lisanssız mekanizmalar, karşılaştırma (yakında) |
 | Dünya İstatistikleri | Dünya enerji görünümü (IEA WEO 2026), bölgesel ve ülke karşılaştırmaları, küresel yatırımlar |
 
 ## Proje yapısı
