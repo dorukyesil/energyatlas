@@ -5,6 +5,20 @@ import streamlit as st
 
 from src.energyatlas import charts, data, guncelleme, ptf_analiz as pa, ui, ytbs_cek
 
+@st.cache_resource(ttl=6 * 3600, show_spinner=False)
+def _otomatik_guncelle() -> tuple[str, str] | None:
+    """YTBS verisini sunucu başına en fazla 6 saatte bir çeker. Hata olursa mevcut veri korunur."""
+    try:
+        sonuc = ytbs_cek.guncelle_ytbs()
+        guncelleme.guncelle()
+        data.yenile()
+        return None
+    except Exception as hata:
+        return ("hata", f"Otomatik güncelleme yapılamadı, mevcut veriler gösteriliyor: {hata}")
+
+
+_uyari = _otomatik_guncelle()
+
 kurulu = data.kurulu_guc()
 uretim = data.uretim()
 tuketim = data.tuketim()
@@ -16,6 +30,9 @@ ui.hero(
     "Enerji Atlası",
     "Türkiye ve dünya elektrik sektörü: kurulu güç, üretim, tüketim, depolama, fiyatlar ve hedefler tek yerde.",
 )
+
+if _uyari:
+    st.warning(_uyari[1])
 
 if "guncelleme_mesaji" in st.session_state:
     tur, metin = st.session_state.pop("guncelleme_mesaji")
