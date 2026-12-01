@@ -651,13 +651,13 @@ def slayt_4(slide, v, g, tmp: Path, tarih: str) -> None:
                                                 (f" {birim}" if birim else "", {"boyut": 10, "renk": renk})]])
 
     # tablo: ilk 10
-    ilk = isl.head(10)
+    ilk = isl  # tüm işletmedeki tesisler
     satirlar = []
     for i, r in ilk.iterrows():
         satirlar.append([str(i + 1), kisa_sirket(r["lisans_sahibi"]), str(r["il"]),
                          "Rüzgâr" if r["tesis_turu"] == "Rüzgar" else "Güneş",
                          tr(r["isletmedeki_depolama_mwh"], 1), tr(r["isletmedeki_depolama_mwe"], 1)])
-    gf = tablo(slide, 0.55, 2.42, [0.38, 3.45, 0.85, 0.7, 0.85, 0.85], 0.255,
+    gf = tablo(slide, 0.55, 2.42, [0.38, 3.45, 0.85, 0.7, 0.85, 0.85], 0.215,
                ["Sıra", "Lisans Sahibi", "İl", "Tür", "Kapasite (MWh)", "Güç (MWe)"], satirlar, boyut=8,
                hizalar=[PP_ALIGN.CENTER, PP_ALIGN.LEFT, PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT])
     t = gf.table
@@ -685,16 +685,17 @@ def slayt_4(slide, v, g, tmp: Path, tarih: str) -> None:
              [[(f"{ad}: {int(r['n'])} tesis", {"kalin": True, "boyut": 9.5})],
               [(f"{tr(r['mwh'], 1)} MWh · {tr(r['mwe'], 1)} MWe", {"boyut": 9})]], dikey=MSO_ANCHOR.MIDDLE)
 
-    kutu(slide, 0.55, 5.32, 7.1, 0.75,
-         [f"* Tablo, işletmedeki depolama kapasitesine (MWh) göre büyükten küçüğe sıralanmıştır; listede {n} tesis "
-          f"bulunmakta olup ilk 10 tesis gösterilmiştir.",
+    kutu(slide, 0.55, 2.42 + 0.215 * (len(ilk) + 1) + 0.08, 7.1, 0.75,
+         [f"* Tablo, işletmedeki depolama kapasitesine (MWh) göre büyükten küçüğe sıralanmıştır; listedeki {n} "
+          f"tesisin tümü gösterilmiştir.",
           "** Erguvan Enerji ve Soma Enerji, Polat Holding’in kontrolündedir. Oze Enerji, Gündüzkanat ailesi/grubu "
           "kontrolündedir. Artuklu GES Elektrik, Egesa mülkiyetindedir.",
           "Ortalama süre = toplam kapasite (MWh) / toplam güç (MWe)."],
          boyut=7.5, renk=GRI, italik=True)
 
 
-def uret(cikti: Path, sablon: Path = VARSAYILAN_SABLON, tarih: str = "27.11.2026", rapor_yili: int = 2026) -> Path:
+def uret(cikti: Path, sablon: Path = VARSAYILAN_SABLON, tarih: str = "27.11.2026", rapor_yili: int = 2026,
+         sadece: list[int] | None = None) -> Path:
     v = veri()
     prs, g = sablonu_hazirla(sablon)
     s1, s2, s3, s4 = prs.slides
@@ -704,6 +705,12 @@ def uret(cikti: Path, sablon: Path = VARSAYILAN_SABLON, tarih: str = "27.11.2026
         slayt_2(s2, v, g, tmp, tarih)
         slayt_3(s3, v, g, tmp, tarih, rapor_yili)
         slayt_4(s4, v, g, tmp, tarih)
+        if sadece:  # yalnız istenen slaytlar (1-4)
+            lst = prs.slides._sldIdLst
+            for i, sld in reversed(list(enumerate(list(lst), start=1))):
+                if i not in sadece:
+                    prs.part.drop_rel(sld.rId)
+                    lst.remove(sld)
         cikti.parent.mkdir(parents=True, exist_ok=True)
         prs.save(str(cikti))
     return cikti
@@ -714,8 +721,9 @@ def main() -> None:
     ap.add_argument("--cikti", type=Path, default=KOK / "cikti" / "Depolama_Piyasasi_2026-11.pptx")
     ap.add_argument("--tarih", default="27.11.2026", help="EPDK listesinin tarihi (kaynak satırında)")
     ap.add_argument("--rapor-yili", type=int, default=2026)
+    ap.add_argument("--slaytlar", type=int, nargs="*", help="yalnız bu slaytlar (1-4), ör. --slaytlar 4")
     a = ap.parse_args()
-    print("Yazıldı:", uret(a.cikti, tarih=a.tarih, rapor_yili=a.rapor_yili))
+    print("Yazıldı:", uret(a.cikti, tarih=a.tarih, rapor_yili=a.rapor_yili, sadece=a.slaytlar))
 
 
 if __name__ == "__main__":
