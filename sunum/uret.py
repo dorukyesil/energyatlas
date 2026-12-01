@@ -639,12 +639,14 @@ def doldur(sb: Sablon, k: Kitap, par: dict) -> None:
     pt = k.ptf()
     d = pt["donemler"]
     yillar = [str(y) for y in range(2016, 2026)]
-    if not all(y in d for y in yillar) or "2025 9A" not in d or "2026 9A" not in d:
-        raise UretimHatasi("Slayt 12: PTF 2016-2025 ve 9A değerleri tam değil.")
+    kumule = [a for a in d if re.fullmatch(r"\d{4} \d{1,2}A", a)]  # ör. "2025 10A", "2026 10A"
+    if not all(y in d for y in yillar) or len(kumule) != 2:
+        raise UretimHatasi("Slayt 12: PTF 2016-2025 ve iki kümüle dönem (ör. 2025 10A / 2026 10A) değerleri tam değil.")
+    k_once, k_son = sorted(kumule)
     kat12 = {i: y for i, y in enumerate(yillar)}
-    kat12[13], kat12[14] = "2025 9A", "2026 9A"
+    kat12[13], kat12[14] = k_once, k_son
     deg12 = {i: float(d[y]) for i, y in enumerate(yillar)}
-    deg12[13], deg12[14] = float(d["2025 9A"]), float(d["2026 9A"])
+    deg12[13], deg12[14] = float(d[k_once]), float(d[k_son])
     sb.grafik(12, "Chart 5", kat12, [deg12])
     sb.icinde(12, "TextBox 3", 0, 0, r"%[\d,]+ seviyesinde", f"{yuzde(pt['ybbo'], 1)} seviyesinde")
     sb.calistirma(12, "Oval 8", 0, 0, r"%[\d,]+ YBBO", f"{yuzde(pt['ybbo'], 1)} YBBO")
