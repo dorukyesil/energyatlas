@@ -49,6 +49,7 @@ Bazı dönemler 9A (ocak-eylül) ve H1 (ilk yarı) olarak ayrı gösterilir; yı
 | `dunya_kurulu_guc.csv` | Dünya toplam kurulu güç ve güneş (GW), 2010-2050 | Değerler IEA World Energy Outlook 2025 görselinden. 2010 güneş değeri (40 GW) görselde etiketli. Diğer yenilenebilir değerler yalnızca etiketli olduğu için eklenmedi. |
 | `dunya_gunes_payi.csv` | Güneşin toplam ve yenilenebilir kurulu güç içindeki payı (%) | Görselden okundu. |
 | `ulke_gunes_2024.csv` (eski, artık kullanılmıyor) | Ülkelerin güneş kurulu gücü (GW) | Türkiye 2025 yıl sonu (TEİAŞ), diğerleri 2024. |
+| `irena_gunes_ulke.csv` | Güneş PV kurulu gücü, en büyük 16 ülke (MW), 2024 ve 2025 yıl sonu | IRENA PxWeb API, Country_ELECSTAT_2026_H2_PX (Solar photovoltaic, Electrical Installed Capacity, Grid connection: All). IRENA dünya toplamı 2025: 2.388 GW (AC ağırlıklı); IEA WEO 2026 dünya değeri 2.823 GW farklı bazdadır. |
 
 Dünya güneş kapasitesi 2024 değeri (2.164 GW) ile ülke kartındaki toplam görsel tutarlıdır.
 
