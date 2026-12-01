@@ -1,0 +1,24 @@
+baglanti,grup,dagitim_bedeli,guc_bedeli,reaktif_bedeli
+OG Çift Terim,Sanayi,107.0498,3557.5915,349.3698
+OG Çift Terim,Kamu ve Özel Hizmetler ile Diğer,166.8345,8914.7520,349.3698
+OG Çift Terim,Mesken,165.2488,8378.9424,
+OG Çift Terim,Tarımsal Faaliyetler,137.4008,7274.3832,349.3698
+OG Çift Terim,Aydınlatma,160.1246,8557.6176,
+OG Tek Terim,Sanayi,118.2457,,349.3698
+OG Tek Terim,Kamu ve Özel Hizmetler ile Diğer,208.1065,,349.3698
+OG Tek Terim,Mesken,204.0402,,
+OG Tek Terim,Tarımsal Faaliyetler,171.0785,,349.3698
+OG Tek Terim,Aydınlatma,199.7432,,
+AG Tek Terim,Sanayi,182.9503,,349.3698
+AG Tek Terim,Kamu ve Özel Hizmetler ile Diğer (30 kWh/gün ve altı),247.9368,,349.3698
+AG Tek Terim,Kamu ve Özel Hizmetler ile Diğer (30 kWh/gün üstü),247.9368,,349.3698
+AG Tek Terim,Mesken (8 kWh/gün ve altı),242.4900,,
+AG Tek Terim,Mesken (8 kWh/gün üstü),242.4900,,
+AG Tek Terim,Şehit Aileleri ve Muharip Malul Gaziler,131.4667,,
+AG Tek Terim,Tarımsal Faaliyetler,203.7247,,349.3698
+AG Tek Terim,Aydınlatma,237.4690,,
+Genel Aydınlatma,Genel aydınlatma,237.4690,,
+Üretici,Tek Terimli Üretici,30.3056,,349.3698
+Üretici,Çift Terimli Üretici,22.3428,3318.6771,349.3698
+Üretici,Lisanssız Üretici 1,208.1065,,349.3698
+Üretici,Lisanssız Üretici 2,65.6008,,349.3698
